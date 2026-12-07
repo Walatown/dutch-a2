@@ -1,0 +1,200 @@
+/* VOICE everyday learning: calm, encouraging, practical
+   IDEA a wall of Delft blue tiles: every week is a tile you paint by finishing it
+   PICTURE the 14-tile wall on the overview, one big tile in each week's header
+   COLOUR white glaze, Delft blue #1d3b8f, Dutch orange for "now" and het-words
+   TYPE DM Sans (as on polinaterentjeva.dev), 600 for titles; shadcn/ui components
+   LAYOUT laptop: blue band, wall, cards; week pages: tabs + sticky checklist; phone: one column */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/dm-sans";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'DM Sans Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-band: var(--band);
+  --color-now: var(--now);
+  --color-de: var(--de);
+  --color-de-bg: var(--de-bg);
+  --color-het: var(--het);
+  --color-het-bg: var(--het-bg);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #0f1b3d;
+  --card: #ffffff;
+  --card-foreground: #0f1b3d;
+  --popover: #ffffff;
+  --popover-foreground: #0f1b3d;
+  --primary: #1d3b8f;
+  --primary-foreground: #ffffff;
+  --secondary: #eef3fd;
+  --secondary-foreground: #1d3b8f;
+  --muted: #f4f7fd;
+  --muted-foreground: #4a5578;
+  --accent: #eef3fd;
+  --accent-foreground: #0f1b3d;
+  --destructive: #b91c1c;
+  --border: #dde4f3;
+  --input: #c9d3ec;
+  --ring: #1d3b8f;
+  --band: #1d3b8f;
+  --now: #d9480f;
+  --de: #1d3b8f;
+  --de-bg: #e6ecfb;
+  --het: #b8400b;
+  --het-bg: #fdebe1;
+  --ok: #15803d;
+  --ok-bg: #e8f6ed;
+  --bad: #b91c1c;
+  --bad-bg: #fdecec;
+  --tile: #ffffff;
+  --tile-in: #f4f7ff;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b1430;
+  --foreground: #e9eefc;
+  --card: #0f1a3c;
+  --card-foreground: #e9eefc;
+  --popover: #0f1a3c;
+  --popover-foreground: #e9eefc;
+  --primary: #9db8ff;
+  --primary-foreground: #0b1430;
+  --secondary: #172a66;
+  --secondary-foreground: #e9eefc;
+  --muted: #101d45;
+  --muted-foreground: #aab6d8;
+  --accent: #172a66;
+  --accent-foreground: #e9eefc;
+  --destructive: #f87171;
+  --border: #23345f;
+  --input: #2c3f76;
+  --ring: #9db8ff;
+  --band: #172a66;
+  --now: #ff8a3d;
+  --de: #9db8ff;
+  --de-bg: rgb(157 184 255 / 0.14);
+  --het: #ffa066;
+  --het-bg: rgb(255 160 102 / 0.14);
+  --ok: #4ade80;
+  --ok-bg: rgb(74 222 128 / 0.12);
+  --bad: #f87171;
+  --bad-bg: rgb(248 113 113 / 0.12);
+  --tile: #0f1a3c;
+  --tile-in: #12204a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    min-width: 0;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 80px;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--now);
+    outline-offset: 2px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* Delft tiles */
+.tile {
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--tile);
+  color: var(--primary);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 0 var(--border), inset 0 0 0 4px var(--tile-in);
+  overflow: hidden;
+  transition: background 0.4s, color 0.4s, transform 0.2s;
+}
+.tile .orn { position: absolute; inset: 5%; width: 90%; height: 90%; opacity: 0.42; }
+.tile .tn { position: relative; font-weight: 600; font-size: clamp(18px, 3.4vw, 42px); line-height: 1; letter-spacing: -0.03em; }
+.tile .tt {
+  position: absolute; left: 10%; right: 10%; bottom: 8%;
+  text-align: center; font-size: 13px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--tile); border-radius: 4px; padding: 1px 2px;
+}
+.tile .nu { position: absolute; top: 8%; font-size: 12px; font-weight: 700; color: var(--now); }
+.tile .bar { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--now); }
+.tile.done { background: var(--band); color: #fff; border-color: var(--band); box-shadow: 0 2px 0 var(--border), inset 0 0 0 4px rgb(255 255 255 / 0.12); }
+.tile.done .orn { opacity: 0.8; }
+.tile.done .tt { background: var(--band); }
+.tile.now { outline: 3px solid var(--now); outline-offset: 3px; }
+a.tile:hover { transform: translateY(-3px); }
+.tile.big .tn { font-size: clamp(30px, 5vw, 54px); }
+.onband .tile { background: #fff; color: #1d3b8f; border-color: #fff; box-shadow: inset 0 0 0 4px #eef3fd; }
+.onband .tile.done { background: #0f2566; color: #fff; border-color: #0f2566; }
+.dark .onband .tile { background: #0f1a3c; color: #9db8ff; border-color: #2c3f76; box-shadow: inset 0 0 0 4px #12204a; }
+
+@media (max-width: 600px) {
+  .wall .tile .tt, .wall .tile .nu { display: none; }
+  .wall .tile .bar { height: 3px; }
+  .wall .tile .orn { opacity: 0.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+  a.tile:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}
